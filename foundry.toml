@@ -1,0 +1,42 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+
+# Compiler
+solc = "0.8.24"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+
+# Tells the compiler where imports like "@chainlink/contracts/..." live on disk
+remappings = [
+    "@chainlink/contracts/=lib/chainlink-brownie-contracts/contracts/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/",
+]
+
+# Fuzz tests: number of random inputs per test
+[fuzz]
+runs = 256
+
+# Used by `forge fmt`
+[fmt]
+line_length = 120
+tab_width = 4
+
+# Short names for RPC URLs, used like: --rpc-url sepolia
+# ${...} values come from your environment or from the .env file.
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+anvil = "http://127.0.0.1:8545"
+
+# Etherscan API key used by --verify and forge verify-contract
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+# Run with: FOUNDRY_PROFILE=ci forge test
+[profile.ci.fuzz]
+runs = 1000
